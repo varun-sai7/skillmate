@@ -9,6 +9,7 @@ app.use(express.json());
 app.use('/api/auth', require('./routes/auth'));
 app.use('/api/skills', require('./routes/skills'));
 app.use('/api/profiles', require('./routes/profiles'));
+app.use('/api/posts', require('./routes/posts'));
 const pool = new Pool({ connectionString: process.env.DATABASE_URL });
 
 app.get('/api/health', async (req, res) => {
