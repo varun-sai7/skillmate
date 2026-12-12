@@ -6,6 +6,7 @@ const { Pool } = require('pg');
 const app = express();
 app.use(cors());
 app.use(express.json());
+app.use('/api/auth', require('./routes/auth'));
 
 const pool = new Pool({ connectionString: process.env.DATABASE_URL });
 
