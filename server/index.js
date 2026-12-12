@@ -7,7 +7,8 @@ const app = express();
 app.use(cors());
 app.use(express.json());
 app.use('/api/auth', require('./routes/auth'));
-
+app.use('/api/skills', require('./routes/skills'));
+app.use('/api/profiles', require('./routes/profiles'));
 const pool = new Pool({ connectionString: process.env.DATABASE_URL });
 
 app.get('/api/health', async (req, res) => {
