@@ -17,7 +17,14 @@ export function AuthProvider({ children }) {
     localStorage.removeItem('user');
     setUser(null);
   }
-  return <AuthContext.Provider value={{ user, login, logout }}>{children}</AuthContext.Provider>;
+  function updateUser(patch) {
+    setUser((u) => {
+      const next = { ...u, ...patch };
+      localStorage.setItem('user', JSON.stringify(next));
+      return next;
+    });
+  }
+  return <AuthContext.Provider value={{ user, login, logout, updateUser }}>{children}</AuthContext.Provider>;
 }
 
 export const useAuth = () => useContext(AuthContext);
